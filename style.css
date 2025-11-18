@@ -1,0 +1,210 @@
+:root{
+    --accent: #f2dff0; /* tono lila suave parecido al CV */
+    --accent-2: #e9cbe6;
+    --text: #222;
+    --muted: #6b6b6b;
+    --border: #e6e6e6;
+    --accent-dark: #c58fc0;
+}
+html,body{
+    height:100%;
+    font-family: "Montserrat", sans-serif;
+    color:var(--text);
+    scroll-behavior: smooth;
+}
+
+/* NAV */
+.main-nav{
+    backdrop-filter: blur(6px);
+    background: rgba(255,255,255,0.6);
+    border-bottom:1px solid rgba(0,0,0,0.04);
+    position: sticky;
+    top:0;
+    z-index: 999;
+}
+.nav-link{
+    color: var(--text) !important;
+    font-weight:600;
+}
+
+/* HERO */
+#hero{
+    min-height: 84vh;
+    display: flex;
+    align-items: center;
+    padding: 3rem 0;
+}
+.hero-left{
+    padding: 1rem 2rem;
+    border-radius: 12px;
+    background: transparent;
+}
+
+.profile-photo{
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    overflow: hidden;
+    display:block;
+    margin: 0 auto 1rem auto;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    border: 8px solid var(--accent);
+    background: var(--accent-2);
+}
+.profile-photo img{
+    width:100%;
+    height:100%;
+    object-fit: cover;
+    display:block;
+}
+
+.name{
+    font-weight:800;
+    letter-spacing:1px;
+    font-size:1.55rem;
+}
+.role{
+    color:var(--muted);
+    letter-spacing:2px;
+    margin-top:6px;
+    font-size:0.95rem;
+}
+
+.btn-ghost{
+    border:2px solid var(--accent-dark);
+    background: transparent;
+    color: var(--text);
+    font-weight:600;
+}
+
+.accent-vertical{
+    width:6px;
+    height:60px;
+    background: linear-gradient(180deg, var(--accent-dark), var(--accent));
+    border-radius:4px;
+    margin-right:18px;
+}
+
+.intro-box{
+    padding-left: 1.5rem;
+    border-left: 3px solid var(--border);
+}
+.intro-title{
+    font-weight:700;
+    font-size:1.1rem;
+    margin-bottom:0.5rem;
+}
+.intro-text{
+    color:var(--muted);
+    line-height:1.6;
+}
+
+@media (max-width: 768px){
+    .profile-photo{ width:140px; height:140px; border-width:6px; }
+    .name{ font-size:1.25rem; text-align:center; }
+    .intro-box{ padding-left:0; border-left: none; margin-top: 1rem;}
+}
+
+.reveal{
+    opacity:0;
+    transform: translateY(18px);
+    transition: all 600ms cubic-bezier(.2,.9,.3,1);
+}
+.reveal.active{
+    opacity:1;
+    transform: translateY(0);
+}
+
+.hover-zoom img {
+transition: transform 0.4s ease, filter 0.4s ease;
+}
+.hover-zoom:hover img {
+transform: scale(1.05);
+filter: brightness(1.05);
+}
+
+/* ==================== COLORES PERSONALIZADOS PARA HABILIDADES ==================== */
+
+.bg-custom1 {
+  background: linear-gradient(90deg, #007bff, #00c6ff); /* Azul brillante */
+}
+
+.bg-custom2 {
+  background: linear-gradient(90deg, #6f42c1, #b084f5); /* Morado UX/UI */
+}
+
+.bg-custom3 {
+  background: linear-gradient(90deg, #ff8c00, #ffc107); /* Naranja dorado - 3D */
+}
+
+.bg-custom4 {
+  background: linear-gradient(90deg, #00bfa6, #00e0b5); /* Verde turquesa - Branding */
+}
+
+.bg-custom5 {
+  background: linear-gradient(90deg, #ff5f6d, #ffc371); /* Coral - Video */
+}
+
+.bg-custom6 {
+  background: linear-gradient(90deg, #00b4db, #0083b0); /* Azul cian - Front-End */
+}
+
+.bg-custom7 {
+  background: linear-gradient(90deg, #3a1c71, #d76d77, #ffaf7b); /* Degradado cálido - Back-End */
+}
+
+.bg-custom8 {
+  background: linear-gradient(90deg, #28a745, #8fd19e); /* Verde éxito - Gestión */
+}
+
+.bg-custom9 {
+  background: linear-gradient(90deg, #17a2b8, #6dd5ed); /* Azul claro - Datos */
+}
+
+.bg-custom10 {
+  background: linear-gradient(90deg, #ff416c, #ff4b2b); /* Rosa intenso - Marketing */
+}
+
+/* ==================== ESTILO GENERAL DE LAS BARRAS ==================== */
+
+#habilidades .progress {
+  height: 25px;
+  border-radius: 50px;
+  background-color: #e9ecef;
+  overflow: hidden;
+}
+
+#habilidades .progress-bar {
+  color: #fff;
+  font-weight: 600;
+  border-radius: 50px;
+  transition: width 1s ease-in-out;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.15);
+}
+
+
+#herramientas .col-6,
+#herramientas .col-md-3 {
+  transition: all 0.3s ease;
+}
+
+#herramientas img {
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+#herramientas .col-6:hover img,
+#herramientas .col-md-3:hover img {
+  transform: scale(1.15);
+  filter: drop-shadow(0 0 10px rgba(0, 150, 255, 0.4));
+}
+
+#herramientas .col-6:hover,
+#herramientas .col-md-3:hover {
+  transform: translateY(-8px);
+}
+#herramientas .col-6,
+#herramientas .col-md-3 {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  padding: 15px 10px;
+}
